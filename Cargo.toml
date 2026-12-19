@@ -7,8 +7,22 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/pigfall/bevy-wxminigame-tool"
 rust-version = "1.97.1"
 
+[[bin]]
+name = "bevy-wechatminigame"
+path = "src/bin/bevy-wechatminigame/main.rs"
+
+[features]
+default = ["runtime"]
+# Bevy plugin + window runtime glue. Disable when only the build-side modules
+# (config/glue/wasm/tools/prep) are needed, e.g. by wxminigame-export.
+runtime = ["dep:bevy"]
+
 [dependencies]
-bevy = { version = "0.20", default-features = false, features = ["bevy_window", "bevy_render", "bevy_camera"] }
+bevy = { version = "0.20", default-features = false, features = ["bevy_window", "bevy_render", "bevy_camera"], optional = true }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 js-sys = "0.3"
