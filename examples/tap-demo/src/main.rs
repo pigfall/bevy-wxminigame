@@ -1,11 +1,13 @@
 //! Tap Demo: an interactive Bevy 0.20 example for `bevy-wxminigame`.
 //!
-//! Tap (or click) the orange square to score points. A miss resets the current
-//! score, and the best score is saved with `bevy_wxminigame::storage` so it
-//! survives across runs in the WeChat mini game. The game logic is the same on
-//! desktop and in WeChat; only the `wechat-minigame` feature adds the runtime
-//! plugin and the storage calls.
+//! Tap (or click) the orange square to score points while a looping background
+//! track plays from `assets/audio/bgm.ogg`. A miss resets the current score,
+//! and the best score is saved with `bevy_wxminigame::storage` so it survives
+//! across runs in the WeChat mini game. The game logic is the same on desktop
+//! and in WeChat; only the `wechat-minigame` feature adds the runtime plugin
+//! and the storage calls.
 
+use bevy::audio::Volume;
 use bevy::input::touch::Touches;
 use bevy::prelude::*;
 use bevy::window::{PrimaryWindow, WindowResolution};
@@ -116,10 +118,19 @@ fn score_text(game: &Game) -> String {
 
 fn setup(
     mut commands: Commands,
+    asset_server: Res<AssetServer>,
     windows: Query<&Window, With<PrimaryWindow>>,
     mut game: ResMut<Game>,
 ) {
     commands.spawn(Camera2d);
+
+    // Looping background music. The `audio` Bevy feature includes the Ogg
+    // Vorbis decoder; on WeChat the adapter's `AudioContext` facade routes
+    // Bevy's audio output to `wx.createWebAudioContext()`.
+    commands.spawn((
+        AudioPlayer::new(asset_server.load("audio/bgm.ogg")),
+        PlaybackSettings::LOOP.with_volume(Volume::Linear(0.6)),
+    ));
 
     let (width, height) = windows
         .single()

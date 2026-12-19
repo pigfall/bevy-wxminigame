@@ -21,8 +21,12 @@ dismisses `wx.showLoading` after the first rendered frames. `storage::load` /
 `storage::save` go through the adapter's `localStorage` shim, which is backed
 by `wx.getStorageSync` / `wx.setStorageSync`.
 
-The example has no `assets/` directory: the Bevy `2d` feature set enables
-`default_font`, so the text uses Bevy's embedded font.
+The example's only asset is `assets/audio/bgm.ogg`, a looping background
+track played with Bevy's `AudioPlayer` and `PlaybackSettings::LOOP`. The `audio`
+feature enables `bevy_audio` with the Ogg Vorbis decoder; on WeChat the
+adapter's `AudioContext` facade routes Bevy's audio output through
+`wx.createWebAudioContext()`. The text needs no font asset because the Bevy
+`2d` feature set enables `default_font`, so it uses Bevy's embedded font.
 
 ## Export to a WeChat mini game
 
@@ -98,10 +102,11 @@ English and Chinese). Packaging runs entirely in the browser:
    onto the page, or upload a zip containing the two files with *Choose
    artifact zip*. The packager needs the uncompressed `game_wasm_bg.wasm`;
    Brotli compression is done in the browser.
-2. **Assets and extra files (optional).** Skip this for `tap-demo`: it has no
-   `assets/` directory because Bevy's embedded default font is compiled into
-   the wasm. For a game with assets, upload the `assets/` folder or a zip of
-   it, plus any extra JS files it needs.
+2. **Assets and extra files.** Upload `examples/tap-demo/assets` with *Choose
+   assets folder* (or a zip of it with *Choose assets zip*). Its only file is
+   `audio/bgm.ogg`, the looping background music. The text uses Bevy's
+   embedded default font, so no font asset is needed. For a game with extra JS
+   files, add them here too.
 3. **Configuration.** Click *Import Cargo.toml* and choose
    `examples/tap-demo/Cargo.toml` to prefill the form from
    `[package.metadata.wxminigame]` (`app-name = "Tap Demo"`,

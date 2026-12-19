@@ -6,10 +6,11 @@ publish = false
 description = "Interactive example game for bevy-wxminigame"
 
 [dependencies]
-# Only the 2D renderer is needed. The `2d` feature set pulls in
+# Only the 2D renderer and audio are needed. The `2d` feature set pulls in
 # `default_platform`, which enables `default_font`, so the text below uses
-# Bevy's embedded font and the mini game package needs no font asset.
-bevy = { version = "0.20", default-features = false, features = ["2d"] }
+# Bevy's embedded font and the mini game package needs no font asset. The
+# `audio` feature adds bevy_audio with the Ogg Vorbis decoder for the BGM.
+bevy = { version = "0.20", default-features = false, features = ["2d", "audio"] }
 # This repository's runtime crate. In your own game, depend on it from a git
 # or crates.io source instead of a path; it stays optional behind the
 # `wechat-minigame` feature the wasm build enables.
