@@ -1,0 +1,15 @@
+[package]
+name = "bevy-wxminigame"
+version = "0.1.0"
+edition = "2024"
+description = "Bevy runtime glue for WeChat mini game exports"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/pigfall/bevy-wxminigame-tool"
+rust-version = "1.97.1"
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["bevy_window", "bevy_render", "bevy_camera"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
