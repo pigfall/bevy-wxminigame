@@ -4,19 +4,6 @@ An interactive example game that shows how to use `bevy-wxminigame`. The same
 source runs as a normal desktop Bevy app and exports to a WeChat mini game
 package.
 
-Tap or click the orange square to score. A miss resets the current score, and
-the best score is saved with `bevy_wxminigame::storage` so it survives across
-runs in WeChat.
-
-## What it demonstrates
-
-| Feature | Where |
-| --- | --- |
-| `bevy_wxminigame::WechatMinigamePlugin` | `src/main.rs`, added after `DefaultPlugins` |
-| `bevy_wxminigame::storage::load` / `save` | `load_best_score` / `save_best_score` in `src/main.rs` |
-| `wechat-minigame` Cargo feature | `Cargo.toml` |
-| `[package.metadata.wxminigame]` export settings | `Cargo.toml` |
-
 The only platform-specific code is compiled for WeChat wasm builds:
 
 ```rust
@@ -37,18 +24,12 @@ by `wx.getStorageSync` / `wx.setStorageSync`.
 The example has no `assets/` directory: the Bevy `2d` feature set enables
 `default_font`, so the text uses Bevy's embedded font.
 
-## Run on desktop
-
-From the repository root:
-
-```bash
-cargo run -p tap-demo
-```
-
-On desktop the plugin is not compiled and the storage helpers are not linked,
-so the best score starts fresh on every launch.
-
 ## Export to a WeChat mini game
+
+The export has two stages: the `bevy-wechatminigame` CLI builds the game for
+`wasm32-unknown-unknown` and prepares the wasm-bindgen output, then the browser
+packager at <https://export-bevy-to-wechat.tangbe.me/> assembles it into a
+WeChat mini game package.
 
 ### 1. Prerequisites
 
@@ -66,59 +47,78 @@ cargo install wasm-bindgen-cli --version 0.2.130
 `wasm-opt` (Binaryen) is optional. Without it the export succeeds with a
 warning and a larger wasm.
 
-### 2. Install the exporter
-
-The full package pipeline (adapter JS, `game.json`, brotli compression, package
-size checks) lives in
-[`bevy-wxminigame-tool`](https://github.com/pigfall/bevy-wxminigame-tool):
+### 2. Install the `bevy-wechatminigame` CLI
 
 ```bash
-git clone https://github.com/pigfall/bevy-wxminigame-tool
-cargo install --path bevy-wxminigame-tool/crates/wxminigame-export
+cargo install --git https://github.com/pigfall/bevy-wxminigame
 ```
 
-If the tool repository is already cloned next to this one, use
-`cargo install --path ../bevy-wxminigame-tool/crates/wxminigame-export`.
+From a checkout of this repository you can install the same binary locally by
+running `cargo install --path .` in the repository root.
 
-### 3. Export
+### 3. Build the wasm
 
 From this directory:
 
 ```bash
-cd examples/tap-demo
-cargo wxminigame export
+bevy-wechatminigame prep-wasm
 ```
 
-The exporter builds the game for `wasm32-unknown-unknown` with
-`--no-default-features --features wechat-minigame`, runs wasm-bindgen, patches
-the glue, and writes the package to `examples/tap-demo/minigame/` (git-ignored).
-
-Import `minigame/` in WeChat DevTools with compile type `game`. The default
-`touristappid` is enough for the simulator. To preview on a device, pass your
-own AppID:
+Or from the repository root, pointing at the example's manifest:
 
 ```bash
-cargo wxminigame export --appid wx1234567890abcdef
+bevy-wechatminigame prep-wasm --manifest-path examples/tap-demo/Cargo.toml
 ```
 
-or set `WECHAT_APPID`. `cargo wxminigame export --dry-run` prints the resolved
-paths and build command without building anything.
+The CLI builds `wasm32-unknown-unknown` in release mode with
+`--no-default-features --features wechat-minigame` (the `features` list comes
+from `[package.metadata.wxminigame]` in `Cargo.toml`), runs `wasm-bindgen
+--target no-modules --no-typescript --out-name game_wasm`, patches the glue for
+WXWebAssembly, removes the wasm Global exports that iOS rejects, and runs
+`wasm-opt` when it is available. It writes two files to `dist/`:
 
-Because the example has no `assets/` directory, the exporter prints
-`warning: assets directory ... not found; packaging without assets`. That is
-expected: the font is embedded in the wasm.
+- `dist/game_wasm.js` — the patched JS glue
+- `dist/game_wasm_bg.wasm` — the uncompressed wasm module
 
-### Wasm preparation only
+The build fails if the wasm does not link `WechatMinigamePlugin`, which catches
+a missing `add_plugins` call in the `wasm32` / `wechat-minigame` build.
 
-This crate also ships a `bevy-wechatminigame` CLI that runs the wasm half of
-the pipeline and writes `game_wasm.js` + `game_wasm_bg.wasm` to `dist/` for a
-web packager. Build it first instead of wrapping it in `cargo run`, because it
-invokes Cargo itself:
+Useful options: `--out-dir <dir>` (default `<game>/dist`), `--profile
+<profile>` (default `release`), `--skip-cargo` to reuse an existing wasm,
+`--skip-wasm-opt`, and `--dry-run` to print the resolved paths and build
+command without writing anything.
 
-```bash
-cargo build --bin bevy-wechatminigame
-./target/debug/bevy-wechatminigame prep-wasm --manifest-path examples/tap-demo/Cargo.toml
-```
+### 4. Package in the web packager
+
+Open <https://export-bevy-to-wechat.tangbe.me/> (the page switches between
+English and Chinese). Packaging runs entirely in the browser:
+
+1. **Upload Bevy build artifacts.** Upload `dist/game_wasm.js` with *Choose JS
+   glue* and `dist/game_wasm_bg.wasm` with *Choose wasm*, or drop both files
+   onto the page, or upload a zip containing the two files with *Choose
+   artifact zip*. The packager needs the uncompressed `game_wasm_bg.wasm`;
+   Brotli compression is done in the browser.
+2. **Assets and extra files (optional).** Skip this for `tap-demo`: it has no
+   `assets/` directory because Bevy's embedded default font is compiled into
+   the wasm. For a game with assets, upload the `assets/` folder or a zip of
+   it, plus any extra JS files it needs.
+3. **Configuration.** Click *Import Cargo.toml* and choose
+   `examples/tap-demo/Cargo.toml` to prefill the form from
+   `[package.metadata.wxminigame]` (`app-name = "Tap Demo"`,
+   `project-name = "tap-demo"`). Set the AppID: the default `touristappid` is
+   enough for the DevTools simulator, while previewing on a device or
+   uploading requires your own AppID. `device-orientation` defaults to
+   `landscape`, which matches this example. The *Advanced configuration*
+   fields (subpackage directory, minimum base library, Brotli quality, package
+   size limits, iOS high-performance flags) can stay at their defaults.
+4. **Export.** Click *Package mini game zip*. The packager validates the inputs
+   and configuration, patches the glue, removes wasm Global exports,
+   Brotli-compresses the wasm, assembles the mini game package (`adapter.js`,
+   `game.json`, `project.config.json`, and the wasm subpackage), and downloads
+   `minigame.zip`.
+
+Unzip `minigame.zip` and import the unzipped directory in WeChat DevTools with
+compile type `game`.
 
 ## Using the crate in your own game
 
@@ -137,8 +137,12 @@ wechat-minigame = ["dep:bevy-wxminigame"]
 app-name = "My Game"
 project-name = "my-game"
 features = ["wechat-minigame"]
-out-dir = "minigame"
 ```
+
+`prep-wasm` writes to `dist/` by default; pass `--out-dir` to change that.
+Other `[package.metadata.wxminigame]` fields (`appid`, `subpackage`,
+`device-orientation`, ...) can be filled in here and are picked up when you
+import `Cargo.toml` in the web packager.
 
 Then add `WechatMinigamePlugin` after `DefaultPlugins` as shown above, and call
 `bevy_wxminigame::configure_window(&mut window)` for any secondary window you
@@ -152,6 +156,3 @@ app.insert_resource(bevy_wxminigame::MinigameRenderSettings {
     msaa: Msaa::Sample4,
 });
 ```
-
-See the [tool repository documentation](https://github.com/pigfall/bevy-wxminigame-tool/blob/main/docs/summary.md)
-for the full export configuration reference.

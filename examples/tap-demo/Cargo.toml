@@ -12,12 +12,12 @@ description = "Interactive example game for bevy-wxminigame"
 bevy = { version = "0.20", default-features = false, features = ["2d"] }
 # This repository's runtime crate. In your own game, depend on it from a git
 # or crates.io source instead of a path; it stays optional behind the
-# `wechat-minigame` feature the exporter builds with.
+# `wechat-minigame` feature the wasm build enables.
 bevy-wxminigame = { path = "../..", version = "0.1.0", optional = true }
 
 [features]
 default = []
-# Enabled by the exporter (`features = ["wechat-minigame"]` in the metadata
+# Enabled by `prep-wasm` (`features = ["wechat-minigame"]` in the metadata
 # below). Without it the crate is not compiled and the example is a plain
 # desktop Bevy game.
 wechat-minigame = ["dep:bevy-wxminigame"]

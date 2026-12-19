@@ -13,12 +13,11 @@
 //!   - [`configure_window`] does the window part manually for custom/secondary
 //!     windows or when the plugin is added before `DefaultPlugins`;
 //!   - [`storage`] reads/writes through the adapter's `localStorage` shim.
-//! - build-side logic shared with `wxminigame-export` and the bundled
-//!   `bevy-wechatminigame` binary: manifest parsing ([`config`]), wasm-bindgen
-//!   glue patching ([`glue`]), wasm post-processing ([`wasm`]), tool discovery
-//!   ([`tools`]) and the wasm preparation pipeline ([`prep`]). These modules
-//!   compile without Bevy, so the host exporter depends on this crate with
-//!   `default-features = false`.
+//! - build-side logic used by the bundled `bevy-wechatminigame` binary:
+//!   manifest parsing ([`config`]), wasm-bindgen glue patching ([`glue`]), wasm
+//!   post-processing ([`wasm`]), tool discovery ([`tools`]) and the wasm
+//!   preparation pipeline ([`prep`]). These modules compile without Bevy, so
+//!   host tools can depend on this crate with `default-features = false`.
 //!
 //! Add the crate behind a `wechat-minigame` feature so web/desktop builds do
 //! not compile it:

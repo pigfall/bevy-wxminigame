@@ -8,6 +8,9 @@ use bevy::window::WindowResolution;
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen::{JsCast, JsValue};
 
+#[cfg(target_arch = "wasm32")]
+use crate::wasm::PLUGIN_LINK_MARKER;
+
 /// Global installed by the mini game adapter; must match the export package.
 #[cfg(target_arch = "wasm32")]
 const API_GLOBAL: &str = "BevyMiniGame";
@@ -67,6 +70,10 @@ impl Plugin for WechatMinigamePlugin {
     fn build(&self, app: &mut App) {
         #[cfg(target_arch = "wasm32")]
         {
+            // Keep the link marker reachable only through `Plugin::build`:
+            // the wasm linker drops it when the game never adds this plugin,
+            // which `prepare_wasm` checks for in the built artifact.
+            let _ = std::hint::black_box(PLUGIN_LINK_MARKER);
             {
                 let world = app.world_mut();
                 let mut query = world.query_filtered::<&mut Window, With<PrimaryWindow>>();

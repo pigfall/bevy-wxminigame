@@ -3,6 +3,27 @@ use std::path::Path;
 
 use anyhow::{Context, Result, bail};
 
+/// Marker embedded in the wasm only when the game links
+/// `WechatMinigamePlugin`: `Plugin::build` references it, so `wasm-ld`'s
+/// section GC keeps it when the plugin is added and drops it otherwise.
+///
+/// The wasm preparation pipeline verifies the built artifact contains these
+/// bytes so a game that forgot `add_plugins(WechatMinigamePlugin)` fails the
+/// build instead of shipping a broken mini game.
+pub const PLUGIN_LINK_MARKER: &str = "bevy-wxminigame:WechatMinigamePlugin:linked:v1";
+
+/// Whether `bytes` contains [`PLUGIN_LINK_MARKER`].
+pub fn contains_plugin_link_marker(bytes: &[u8]) -> bool {
+    let marker = PLUGIN_LINK_MARKER.as_bytes();
+    bytes.windows(marker.len()).any(|window| window == marker)
+}
+
+/// Whether the wasm file at `path` links `WechatMinigamePlugin`.
+pub fn wasm_links_plugin(path: &Path) -> Result<bool> {
+    let bytes = fs::read(path).with_context(|| format!("read {}", path.display()))?;
+    Ok(contains_plugin_link_marker(&bytes))
+}
+
 /// WXWebAssembly on iOS rejects exported Globals. Rust's wasm target exports
 /// `__abort_handler` / `__instance_terminated`; wasm-bindgen never reads them,
 /// so remove those export entries while leaving the globals internal.
@@ -368,6 +389,15 @@ mod tests {
             offset = body_end;
         }
         Vec::new()
+    }
+
+    #[test]
+    fn detects_the_plugin_link_marker() {
+        let mut bytes = b"some wasm bytes".to_vec();
+        assert!(!contains_plugin_link_marker(&bytes));
+        bytes.extend_from_slice(PLUGIN_LINK_MARKER.as_bytes());
+        bytes.extend_from_slice(b"trailing");
+        assert!(contains_plugin_link_marker(&bytes));
     }
 
     #[test]

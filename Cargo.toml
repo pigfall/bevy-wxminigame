@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Bevy runtime glue for WeChat mini game exports"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/pigfall/bevy-wxminigame-tool"
+repository = "https://github.com/pigfall/bevy-wxminigame"
 rust-version = "1.97.1"
 exclude = ["/examples"]
 
@@ -20,7 +20,7 @@ path = "src/bin/bevy-wechatminigame/main.rs"
 [features]
 default = ["runtime"]
 # Bevy plugin + window runtime glue. Disable when only the build-side modules
-# (config/glue/wasm/tools/prep) are needed, e.g. by wxminigame-export.
+# (config/glue/wasm/tools/prep) are needed, e.g. by host build tools.
 runtime = ["dep:bevy"]
 
 [dependencies]

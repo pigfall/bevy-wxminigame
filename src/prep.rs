@@ -1,8 +1,7 @@
 //! Build a Bevy game's wasm and prepare `game_wasm.js` + `game_wasm_bg.wasm`
 //! for WeChat mini game packaging.
 //!
-//! This is shared by the `bevy-wechatminigame prep-wasm` CLI and the
-//! `wxminigame-export` package pipeline.
+//! Used by the `bevy-wechatminigame prep-wasm` CLI.
 
 use std::env;
 use std::fs;
@@ -34,7 +33,7 @@ pub struct PrepareOptions<'a> {
     /// Clear `out_dir` before writing the prepared artifacts.
     pub clean_out_dir: bool,
     pub dry_run: bool,
-    /// Extra line printed in the dry-run plan (the exporter prints the appid).
+    /// Extra line printed in the dry-run plan (for example the appid).
     pub appid: Option<&'a str>,
 }
 
@@ -98,6 +97,14 @@ pub fn prepare_wasm(options: &PrepareOptions<'_>) -> Result<Option<PreparedWasm>
         }
         bail!(
             "missing wasm artifact {}; run without --skip-cargo",
+            wasm_path.display()
+        );
+    }
+    if !wasm::wasm_links_plugin(&wasm_path)? {
+        bail!(
+            "{} does not link bevy_wxminigame::WechatMinigamePlugin; add \
+             `app.add_plugins(bevy_wxminigame::WechatMinigamePlugin)` to the game \
+             for wasm32 / the wechat-minigame feature",
             wasm_path.display()
         );
     }

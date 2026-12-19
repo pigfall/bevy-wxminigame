@@ -6,8 +6,8 @@ use anyhow::{Context, Result, bail};
 use serde::Deserialize;
 
 /// `[package.metadata.wxminigame]` in the game's Cargo.toml. Every field is
-/// optional; defaults are applied by the consumer (`wxminigame-export` uses
-/// the full config, the `prep-wasm` CLI only reads the build fields).
+/// optional; the `prep-wasm` CLI reads the build fields and the web packager
+/// imports the export configuration fields.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "kebab-case", default)]
 pub struct GameConfig {

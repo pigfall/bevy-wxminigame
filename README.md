@@ -4,9 +4,8 @@ Runtime glue and build helpers for [Bevy](https://bevyengine.org) 0.20 games
 exported to WeChat mini games.
 
 This crate is the game-side half of the export pipeline. The host-side
-exporter, which assembles the complete mini game package, lives in
-[`bevy-wxminigame-tool`](https://github.com/pigfall/bevy-wxminigame-tool)
-(`cargo wxminigame export`).
+packager, which assembles the complete mini game package in the browser, is at
+<https://export-bevy-to-wechat.tangbe.me/>.
 
 ## What it provides
 
@@ -20,10 +19,9 @@ exporter, which assembles the complete mini game package, lives in
 - `storage::load` / `storage::save` — UTF-8 key-value persistence through the
   adapter's `localStorage` shim; no-ops on native targets so shared game code
   needs no `cfg` branches.
-- Build-side helpers (`config`, `glue`, `wasm`, `tools`, `prep`) and the
-  `bevy-wechatminigame` `prep-wasm` CLI, shared with the exporter. They compile
-  without Bevy, so host tools depend on this crate with
-  `default-features = false`.
+- Build-side helpers (`config`, `glue`, `wasm`, `tools`, `prep`) used by the
+  `bevy-wechatminigame` `prep-wasm` CLI. They compile without Bevy, so host
+  tools can depend on this crate with `default-features = false`.
 
 ## Example
 
@@ -42,4 +40,4 @@ and the full export steps.
 
 - `runtime` (default) — enables the Bevy runtime plugin and window helpers.
   Disable it (`default-features = false`) when only the build-side modules are
-  needed, for example in the host exporter.
+  needed, for example in a host build tool.
