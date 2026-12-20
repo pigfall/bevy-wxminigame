@@ -5,6 +5,9 @@ edition = "2024"
 description = "Bevy runtime glue for WeChat mini game exports"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/pigfall/bevy-wxminigame"
+homepage = "https://export-bevy-to-wechat.tangbe.me/"
+keywords = ["bevy", "wechat", "minigame", "wasm", "gamedev"]
+categories = ["game-development", "wasm", "command-line-utilities"]
 rust-version = "1.97.1"
 exclude = ["/examples"]
 
