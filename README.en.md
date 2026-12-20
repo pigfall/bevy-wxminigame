@@ -71,6 +71,26 @@ Unzip `minigame.zip` and import the unzipped directory in WeChat DevTools with c
 
 See the [example README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md) for the full export steps with the example's settings.
 
+## Claude Code Skill: one-sentence export
+
+This repository ships a Claude Code skill at [`skills/bevy-wxminigame-export`](https://github.com/pigfall/bevy-wxminigame/blob/main/skills/bevy-wxminigame-export/SKILL.md). Once installed, just tell Claude “export this game to a WeChat mini game” and it will: wire up `bevy-wxminigame` if needed → check the toolchain → build the wasm with `bevy-wechatminigame prep-wasm` → launch headless Edge/Chrome to drive the [browser packager](https://export-bevy-to-wechat.tangbe.me/) (import `Cargo.toml`, upload glue / wasm / assets, click package) → download and unzip `minigame.zip`.
+
+Install (copy into your Claude Code skills directory):
+
+```bash
+# user-level (all projects)
+cp -r skills/bevy-wxminigame-export ~/.claude/skills/
+# or project-level
+mkdir -p .claude/skills && cp -r skills/bevy-wxminigame-export .claude/skills/
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item -Recurse skills\bevy-wxminigame-export $HOME\.claude\skills\
+```
+
+Requirements: Node.js 18+ and Edge/Chrome (the `scripts/pack.mjs` helper drives a headless browser over CDP with no npm dependencies; set `BROWSER_PATH` if the browser is not found). The packager is a static front-end page — no login required.
+
 ## Example: tap-demo
 
 [`examples/tap-demo`](https://github.com/pigfall/bevy-wxminigame/tree/main/examples/tap-demo) is an interactive example game: tap (or click) the orange square to score, a miss resets the current score, the best score is saved with `storage`, and a looping background track plays. The same source runs as a plain desktop Bevy app and exports to a WeChat mini game. See the [example README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md) for details.

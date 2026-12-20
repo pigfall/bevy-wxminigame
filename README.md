@@ -71,6 +71,26 @@ bevy-wechatminigame prep-wasm
 
 完整的导出步骤和示例参数见[示例 README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md)。
 
+## Claude Code Skill：一句话导出
+
+仓库内置了 Claude Code skill [`skills/bevy-wxminigame-export`](https://github.com/pigfall/bevy-wxminigame/blob/main/skills/bevy-wxminigame-export/SKILL.md)。安装后直接对 Claude 说“帮我把这个游戏导出到微信小游戏”，它会自动完成：检查并接入 `bevy-wxminigame` → 检查工具链 → `bevy-wechatminigame prep-wasm` 构建 wasm → 启动无头 Edge/Chrome 操作[在线打包器](https://export-bevy-to-wechat.tangbe.me/)（导入 `Cargo.toml`、上传 glue / wasm / assets、点击打包）→ 下载并解压 `minigame.zip`。
+
+安装（复制到 Claude Code 的 skills 目录）：
+
+```bash
+# 用户级（所有项目可用）
+cp -r skills/bevy-wxminigame-export ~/.claude/skills/
+# 或项目级
+mkdir -p .claude/skills && cp -r skills/bevy-wxminigame-export .claude/skills/
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item -Recurse skills\bevy-wxminigame-export $HOME\.claude\skills\
+```
+
+依赖：Node.js 18+ 和 Edge/Chrome（脚本 `scripts/pack.mjs` 通过 CDP 驱动无头浏览器，无需 npm 依赖；找不到浏览器时用环境变量 `BROWSER_PATH` 指定）。打包器是纯前端页面，不需要登录。
+
 ## 示例：tap-demo
 
 [`examples/tap-demo`](https://github.com/pigfall/bevy-wxminigame/tree/main/examples/tap-demo) 是一个交互式示例游戏：点击（触摸）橙色方块得分，点空会重置当前分数，最高分通过 `storage` 保存，同时播放循环背景音乐。同一份源码既作为普通桌面 Bevy 应用运行，也能导出为微信小游戏。详见[示例 README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md)。
