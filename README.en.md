@@ -2,8 +2,10 @@ English | [简体中文](https://github.com/pigfall/bevy-wxminigame/blob/main/RE
 
 # bevy-wxminigame
 
-[![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
+[![crates.io](https://img.shields.io/crates/v/bevy-wxminigame.svg)](https://crates.io/crates/bevy-wxminigame)
+[![docs.rs](https://docs.rs/bevy-wxminigame/badge.svg)](https://docs.rs/bevy-wxminigame)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT)
+[![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
 
 Runtime glue, build CLI and in-browser packager for exporting [Bevy](https://bevyengine.org) 0.20 games to **WeChat Mini Games** (微信小游戏). The same Bevy game source runs as a normal desktop app and can be compiled to WebAssembly (`wasm32-unknown-unknown`) and packaged as a WeChat mini game that runs in WeChat DevTools and on devices.
 

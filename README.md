@@ -2,8 +2,10 @@
 
 # bevy-wxminigame
 
-[![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
+[![crates.io](https://img.shields.io/crates/v/bevy-wxminigame.svg)](https://crates.io/crates/bevy-wxminigame)
+[![docs.rs](https://docs.rs/bevy-wxminigame/badge.svg)](https://docs.rs/bevy-wxminigame)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT)
+[![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
 
 用于将 [Bevy](https://bevyengine.org) 0.20 游戏导出到**微信小游戏**（WeChat Mini Game）的 Rust 运行时胶水、构建 CLI 和浏览器端打包器。同一份 Bevy 游戏代码可以照常在桌面端运行，也可以编译为 WebAssembly（`wasm32-unknown-unknown`）后打包成微信小游戏，在微信开发者工具模拟器和真机上运行。
 
