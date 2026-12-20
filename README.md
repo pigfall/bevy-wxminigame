@@ -1,9 +1,9 @@
-[English](README.en.md) | 简体中文
+[English](https://github.com/pigfall/bevy-wxminigame/blob/main/README.en.md) | 简体中文
 
 # bevy-wxminigame
 
 [![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
-[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](./LICENSE-MIT)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT)
 
 用于将 [Bevy](https://bevyengine.org) 0.20 游戏导出到**微信小游戏**（WeChat Mini Game）的 Rust 运行时胶水、构建 CLI 和浏览器端打包器。同一份 Bevy 游戏代码可以照常在桌面端运行，也可以编译为 WebAssembly（`wasm32-unknown-unknown`）后打包成微信小游戏，在微信开发者工具模拟器和真机上运行。
 
@@ -67,11 +67,11 @@ bevy-wechatminigame prep-wasm
 
 解压 `minigame.zip`，在微信开发者工具中以 `game` 编译类型导入解压后的目录即可。
 
-完整的导出步骤和示例参数见[示例 README](examples/tap-demo/README.md)。
+完整的导出步骤和示例参数见[示例 README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md)。
 
 ## 示例：tap-demo
 
-[`examples/tap-demo`](examples/tap-demo) 是一个交互式示例游戏：点击（触摸）橙色方块得分，点空会重置当前分数，最高分通过 `storage` 保存，同时播放循环背景音乐。同一份源码既作为普通桌面 Bevy 应用运行，也能导出为微信小游戏。详见[示例 README](examples/tap-demo/README.md)。
+[`examples/tap-demo`](https://github.com/pigfall/bevy-wxminigame/tree/main/examples/tap-demo) 是一个交互式示例游戏：点击（触摸）橙色方块得分，点空会重置当前分数，最高分通过 `storage` 保存，同时播放循环背景音乐。同一份源码既作为普通桌面 Bevy 应用运行，也能导出为微信小游戏。详见[示例 README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md)。
 
 ## 在项目中使用
 
@@ -182,4 +182,4 @@ minigame.zip → 微信开发者工具 / 微信（WXWebAssembly）
 
 ## 许可证
 
-以 [MIT](./LICENSE-MIT) 或 [Apache-2.0](./LICENSE-APACHE) 双许可，任选其一。
+以 [MIT](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT) 或 [Apache-2.0](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-APACHE) 双许可，任选其一。

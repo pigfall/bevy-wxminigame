@@ -1,9 +1,9 @@
-English | [简体中文](README.md)
+English | [简体中文](https://github.com/pigfall/bevy-wxminigame/blob/main/README.md)
 
 # bevy-wxminigame
 
 [![Bevy 0.20](https://img.shields.io/badge/Bevy-0.20-FA9E33)](https://bevyengine.org)
-[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](./LICENSE-MIT)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT)
 
 Runtime glue, build CLI and in-browser packager for exporting [Bevy](https://bevyengine.org) 0.20 games to **WeChat Mini Games** (微信小游戏). The same Bevy game source runs as a normal desktop app and can be compiled to WebAssembly (`wasm32-unknown-unknown`) and packaged as a WeChat mini game that runs in WeChat DevTools and on devices.
 
@@ -67,11 +67,11 @@ Open <https://export-bevy-to-wechat.tangbe.me/> (the page switches between Engli
 
 Unzip `minigame.zip` and import the unzipped directory in WeChat DevTools with compile type `game`.
 
-See the [example README](examples/tap-demo/README.md) for the full export steps with the example's settings.
+See the [example README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md) for the full export steps with the example's settings.
 
 ## Example: tap-demo
 
-[`examples/tap-demo`](examples/tap-demo) is an interactive example game: tap (or click) the orange square to score, a miss resets the current score, the best score is saved with `storage`, and a looping background track plays. The same source runs as a plain desktop Bevy app and exports to a WeChat mini game. See the [example README](examples/tap-demo/README.md) for details.
+[`examples/tap-demo`](https://github.com/pigfall/bevy-wxminigame/tree/main/examples/tap-demo) is an interactive example game: tap (or click) the orange square to score, a miss resets the current score, the best score is saved with `storage`, and a looping background track plays. The same source runs as a plain desktop Bevy app and exports to a WeChat mini game. See the [example README](https://github.com/pigfall/bevy-wxminigame/blob/main/examples/tap-demo/README.md) for details.
 
 ## Using the crate in your own game
 
@@ -182,4 +182,4 @@ Yes, but device preview and uploads require your own WeChat mini game AppID; `to
 
 ## License
 
-Dual-licensed under [MIT](./LICENSE-MIT) or [Apache-2.0](./LICENSE-APACHE), at your option.
+Dual-licensed under [MIT](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/pigfall/bevy-wxminigame/blob/main/LICENSE-APACHE), at your option.
